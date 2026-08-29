@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07110f" />
+  <meta name="description" content="NEXUS — a private browser-to-browser workspace for sending files, text and links directly between your devices." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>NEXUS — Your Personal Internet</title>
+</head>
+<body>
+  <div class="noise"></div>
+  <div id="app" class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NEXUS home">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>NEXUS</strong><small>personal internet</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-page="home"><span>⌂</span><b>Home</b></button>
+        <button class="nav-item" data-page="transfer"><span>↗</span><b>Transfer</b></button>
+        <button class="nav-item" data-page="vault"><span>▣</span><b>Vault</b></button>
+        <button class="nav-item" data-page="activity"><span>◷</span><b>Activity</b></button>
+        <button class="nav-item" data-page="settings"><span>⚙</span><b>Settings</b></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-card">
+        <div class="privacy-dot"></div>
+        <div><strong>Private by design</strong><small>Payloads travel peer-to-peer.</small></div>
+      </div>
+      <div class="version">NEXUS V1.0</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PRIVATE DEVICE MESH</p>
+          <h1 id="pageTitle">Your devices. One space.</h1>
+        </div>
+        <div class="top-actions">
+          <button id="installBtn" class="ghost-btn hidden">Install app</button>
+          <div id="networkPill" class="network-pill"><i></i><span>Offline room</span></div>
+          <button id="deviceButton" class="device-avatar" title="Device settings">NX</button>
+        </div>
+      </header>
+
+      <section id="page-home" class="page active">
+        <div class="hero-grid">
+          <article class="card connect-card">
+            <div class="card-head">
+              <div><p class="kicker">YOUR SPACE</p><h2>Connect another device</h2></div>
+              <span class="secure-badge">WebRTC</span>
+            </div>
+            <p class="muted">Open NEXUS on another device, enter the same room code, and the browsers connect directly.</p>
+
+            <div class="room-row">
+              <div class="room-code-wrap">
+                <span>ROOM CODE</span>
+                <strong id="roomCode">— — — —</strong>
+              </div>
+              <button id="copyCodeBtn" class="icon-btn" title="Copy room code">⧉</button>
+              <button id="newRoomBtn" class="icon-btn" title="Create new room">↻</button>
+            </div>
+
+            <div class="join-row">
+              <input id="joinInput" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Enter room code" />
+              <button id="joinBtn" class="primary-btn">Join space</button>
+            </div>
+
+            <div class="room-actions">
+              <button id="showQrBtn" class="text-btn">▦ Show QR</button>
+              <button id="shareBtn" class="text-btn">↥ Share invite</button>
+              <span id="roomHint">Waiting for a peer…</span>
+            </div>
+          </article>
+
+          <article class="card status-card">
+            <div class="orb"><div class="orb-core">N</div><div class="ring r1"></div><div class="ring r2"></div></div>
+            <div>
+              <p class="kicker">THIS DEVICE</p>
+              <h2 id="deviceNameHero">My Device</h2>
+              <p id="deviceMeta" class="muted">Browser node · ready</p>
+            </div>
+            <div class="mini-stats">
+              <div><strong id="peerCountStat">0</strong><span>peers</span></div>
+              <div><strong id="sentStat">0</strong><span>sent</span></div>
+              <div><strong id="receivedStat">0</strong><span>received</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-title-row">
+          <div><p class="kicker">CONNECTED</p><h2>Live devices</h2></div>
+          <span id="peerSummary" class="muted">No peers yet</span>
+        </div>
+        <div id="peerGrid" class="peer-grid"></div>
+
+        <div class="dashboard-grid">
+          <article class="card quick-send">
+            <div class="card-head"><div><p class="kicker">QUICK SEND</p><h2>Move something now</h2></div><span>⌘ ↗</span></div>
+            <div class="send-tabs"><button class="send-tab active" data-mode="text">Text / Link</button><button class="send-tab" data-mode="file">File</button></div>
+            <div id="textComposer" class="composer active">
+              <textarea id="messageInput" placeholder="Paste a note, URL, snippet, command…"></textarea>
+              <div class="composer-footer"><span id="messageType">Text</span><button id="sendMessageBtn" class="primary-btn">Send to peers ↗</button></div>
+            </div>
+            <div id="fileComposer" class="composer">
+              <label id="dropZone" class="drop-zone">
+                <input id="fileInput" type="file" multiple hidden />
+                <span class="drop-icon">＋</span>
+                <strong>Drop files here</strong>
+                <small>or click to browse · peer-to-peer</small>
+              </label>
+            </div>
+          </article>
+
+          <article class="card activity-preview">
+            <div class="card-head"><div><p class="kicker">RECENT</p><h2>Activity</h2></div><button class="text-btn" data-goto="activity">See all</button></div>
+            <div id="recentList" class="activity-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="page-transfer" class="page">
+        <div class="section-title-row"><div><p class="kicker">TRANSFER DESK</p><h2>Send files, notes and links</h2></div><span id="transferPeerLabel" class="muted">0 connected devices</span></div>
+        <div class="transfer-layout">
+          <article class="card transfer-panel">
+            <div class="send-tabs"><button class="send-tab transfer-tab active" data-tmode="file">Files</button><button class="send-tab transfer-tab" data-tmode="text">Text / Link</button></div>
+            <div id="transferFilePane" class="transfer-pane active">
+              <label id="bigDropZone" class="drop-zone large"><input id="bigFileInput" type="file" multiple hidden /><span class="drop-icon">＋</span><strong>Drop anything here</strong><small>NEXUS streams it directly to connected peers.</small></label>
+            </div>
+            <div id="transferTextPane" class="transfer-pane">
+              <textarea id="transferMessageInput" class="big-textarea" placeholder="Write or paste anything…"></textarea>
+              <button id="transferMessageBtn" class="primary-btn wide">Send to connected peers ↗</button>
+            </div>
+          </article>
+          <article class="card queue-card"><div class="card-head"><div><p class="kicker">LIVE QUEUE</p><h2>Transfers</h2></div><button id="clearQueueBtn" class="text-btn">Clear completed</button></div><div id="transferQueue" class="transfer-queue"></div></article>
+        </div>
+      </section>
+
+      <section id="page-vault" class="page">
+        <div class="section-title-row"><div><p class="kicker">LOCAL VAULT</p><h2>Received files & snippets</h2></div><span class="muted">Stored only in this browser</span></div>
+        <article class="card vault-card"><div class="vault-toolbar"><input id="vaultSearch" placeholder="Search local history…" /><button id="exportHistoryBtn" class="ghost-btn">Export history</button></div><div id="vaultList" class="vault-list"></div></article>
+      </section>
+
+      <section id="page-activity" class="page">
+        <div class="section-title-row"><div><p class="kicker">TIMELINE</p><h2>Transfer activity</h2></div><button id="clearHistoryBtn" class="ghost-btn danger">Clear history</button></div>
+        <article class="card"><div id="activityList" class="activity-list full"></div></article>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-title-row"><div><p class="kicker">SETTINGS</p><h2>Make this node yours</h2></div></div>
+        <div class="settings-grid">
+          <article class="card setting-card"><p class="kicker">IDENTITY</p><h2>Device name</h2><p class="muted">This name is shown to peers in your room.</p><div class="setting-row"><input id="deviceNameInput" maxlength="30" /><button id="saveDeviceNameBtn" class="primary-btn">Save</button></div></article>
+          <article class="card setting-card"><p class="kicker">PRIVACY</p><h2>Local-first storage</h2><p class="muted">NEXUS stores your activity metadata and received files in this browser using local storage / IndexedDB. No NEXUS cloud account exists in V1.</p><button id="wipeLocalBtn" class="ghost-btn danger">Wipe local NEXUS data</button></article>
+          <article class="card setting-card"><p class="kicker">NETWORK</p><h2>Peer connectivity</h2><p class="muted">Room discovery uses Trystero signaling; file and message payloads move over direct WebRTC data channels. Some restrictive NAT/firewall networks may require a TURN relay in a later version.</p><div id="networkDetails" class="details-box">Room not joined</div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="qrModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card"><button class="modal-close" data-close-modal>×</button><p class="kicker">SCAN TO JOIN</p><h2 id="qrTitle">Bring another device into this space</h2><div class="qr-shell"><img id="qrImage" alt="Room QR code" /></div><strong id="qrRoomCode" class="qr-code-label"></strong><p class="muted center">Open the invite on another device. NEXUS will prefill the room code.</p></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

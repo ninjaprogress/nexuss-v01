@@ -1,0 +1,10 @@
+{
+  "name":"NEXUS — Personal Internet",
+  "short_name":"NEXUS",
+  "description":"Private browser-to-browser file, text and link transfer.",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#060c0b",
+  "theme_color":"#07110f",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
